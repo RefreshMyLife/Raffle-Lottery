@@ -1,0 +1,6 @@
+Warning: optimizer settings and `viaIR` have been disabled for accurate coverage reports.
+If you encounter "stack too deep" errors, consider using `--ir-minimum` which enables `viaIR` with minimum optimization resolving most of the errors
+Compiling 53 files with Solc 0.8.29
+Solc 0.8.29 finished in 4.71s
+Error: Compiler run failed:
+Error: Compiler error (/solidity/libsolidity/codegen/CompilerUtils.cpp:1438): Stack too deep. Try compiling with `--via-ir` (cli) or the equivalent `viaIR: true` (standard JSON) while enabling the optimizer. Otherwise, try removing local variables.
