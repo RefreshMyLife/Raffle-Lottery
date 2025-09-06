@@ -16,7 +16,6 @@ contract DeployRaffle is Script {
         console2.log("vrfCoordinator:", config.vrfCoordinator);
         console2.log("account:", config.account);
 
-        // если сабскрипшена нет — создаём и пополняем
         if (config.subscriptionId == 0) {
             vm.startBroadcast(config.account);
             uint256 subId = VRFCoordinatorV2_5Mock(config.vrfCoordinator)
@@ -30,7 +29,6 @@ contract DeployRaffle is Script {
             config.subscriptionId = subId;
         }
 
-        // деплой Raffle
         vm.startBroadcast(config.account);
         Raffle raffle = new Raffle(
             config.subscriptionId,
@@ -42,13 +40,11 @@ contract DeployRaffle is Script {
         );
         vm.stopBroadcast();
 
-        // достаём owner у сабскрипшена
         (, , , address subOwner, ) = VRFCoordinatorV2_5Mock(
             config.vrfCoordinator
         ).getSubscription(config.subscriptionId);
         console2.log("Sub owner:", subOwner);
 
-        // добавляем Raffle как consumer
         vm.startBroadcast(subOwner);
         VRFCoordinatorV2_5Mock(config.vrfCoordinator).addConsumer(
             config.subscriptionId,

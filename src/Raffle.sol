@@ -12,7 +12,10 @@ import {AutomationCompatibleInterface} from "@chainlink/contracts/src/v0.8/autom
  * @dev It implements Chainlink VRFv2.5 and Chainlink Automation
  */
 contract Raffle is VRFConsumerBaseV2Plus, AutomationCompatibleInterface {
-    /* Errors */
+    /*//////////////////////////////////////////////////////////////
+                                 ERRORS
+    //////////////////////////////////////////////////////////////*/
+
     error Raffle__UpkeepNotNeeded(
         uint256 currentBalance,
         uint256 numPlayers,
@@ -22,21 +25,29 @@ contract Raffle is VRFConsumerBaseV2Plus, AutomationCompatibleInterface {
     error Raffle__SendMoreToEnterRaffle();
     error Raffle__RaffleNotOpen();
 
-    /* Type declarations */
+    /*//////////////////////////////////////////////////////////////
+                           TYPE DECLARATIONS
+    //////////////////////////////////////////////////////////////*/
+
     enum RaffleState {
         OPEN,
         CALCULATING
     }
 
-    /* State variables */
-    // Chainlink VRF Variables
+    /*//////////////////////////////////////////////////////////////
+                        CHAINLINK VRF VARIABLES
+    //////////////////////////////////////////////////////////////*/
+
     uint256 private immutable I_SUBSCRIPTION_ID;
     bytes32 private immutable I_GAS_LANE;
     uint32 private immutable I_CALLBACK_GAS_LIMIT;
     uint16 private constant REQUEST_CONFIRMATIONS = 3;
     uint32 private constant NUM_WORDS = 1;
 
-    // Lottery Variables
+    /*//////////////////////////////////////////////////////////////
+                           LOTTERY VARIABLES
+    //////////////////////////////////////////////////////////////*/
+
     uint256 private immutable I_INTERVAL;
     uint256 private immutable I_ENTRANCE_FEE;
     uint256 private lastTimeStamp;
@@ -44,12 +55,17 @@ contract Raffle is VRFConsumerBaseV2Plus, AutomationCompatibleInterface {
     address payable[] private players;
     RaffleState private raffleState;
 
-    /* Events */
+    /*//////////////////////////////////////////////////////////////
+                                 EVENTS
+    //////////////////////////////////////////////////////////////*/
+
     event RequestedRaffleWinner(uint256 indexed requestId);
     event RaffleEnter(address indexed player);
     event WinnerPicked(address indexed player);
 
-    /* Functions */
+    /*//////////////////////////////////////////////////////////////
+                               FUNCTIONS
+    //////////////////////////////////////////////////////////////*/
     constructor(
         uint256 subscriptionId,
         bytes32 gasLane, // keyHash
@@ -155,9 +171,10 @@ contract Raffle is VRFConsumerBaseV2Plus, AutomationCompatibleInterface {
         }
     }
 
-    /**
-     * Getter Functions
-     */
+    /*//////////////////////////////////////////////////////////////
+                            GETTER FUNCTIONS
+    //////////////////////////////////////////////////////////////*/
+
     function getRaffleState() public view returns (RaffleState) {
         return raffleState;
     }

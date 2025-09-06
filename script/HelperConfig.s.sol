@@ -7,12 +7,15 @@ import {VRFCoordinatorV2_5Mock} from "@chainlink/contracts/src/v0.8/vrf/mocks/VR
 import {NetworkConfig} from "@types/NetworkConfig.sol";
 
 abstract contract CodeConstants {
-    uint96 public mockBaseFee = 0.25 ether;
-    uint96 public mockGasPriceLink = 1e9;
-    // LINK / ETH price
-    int256 public mockWeiPerUintLink = 4e15;
+    /*//////////////////////////////////////////////////////////////
+                               CONSTANTS
+    //////////////////////////////////////////////////////////////*/
 
-    address public foundryDefaultSender =
+    uint96 public constant MOCK_BASE_FEE = 0.25 ether;
+    uint96 public constant MOCK_GAS_PRICE_LINK = 1e9;
+    // LINK / ETH price
+    int256 public constant MOCK_WEI_PER_UNIT_LINK = 4e15;
+    address public constant FOUNDRY_DEFAULT_SENDER =
         0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38;
 
     uint256 public constant ETH_SEPOLIA_CHAIN_ID = 11155111;
@@ -26,10 +29,6 @@ contract HelperConfig is CodeConstants, Script {
     //////////////////////////////////////////////////////////////*/
     error HelperConfig__InvalidChainId();
 
-    /*//////////////////////////////////////////////////////////////
-                            STATE VARIABLES
-    //////////////////////////////////////////////////////////////*/
-    // Local network state variables
     NetworkConfig public localNetworkConfig;
     mapping(uint256 chainId => NetworkConfig) public networkConfigs;
 
@@ -102,9 +101,9 @@ contract HelperConfig is CodeConstants, Script {
         console2.log("Make sure this was intentional");
         vm.startBroadcast();
         VRFCoordinatorV2_5Mock vrfCoordinatorMock = new VRFCoordinatorV2_5Mock(
-            mockBaseFee,
-            mockGasPriceLink,
-            mockWeiPerUintLink
+            MOCK_BASE_FEE,
+            MOCK_GAS_PRICE_LINK,
+            MOCK_WEI_PER_UNIT_LINK
         );
         LinkToken link = new LinkToken();
         uint256 subscriptionId = vrfCoordinatorMock.createSubscription();
